@@ -44,6 +44,28 @@ class LinkedList{
         return true;
     }
 
+    //------------------------
+    addAtIndex(novoDado, posicao){
+        if(this.isEmpty() || posicao<=0)
+            return this.addFirst(novoDado);
+        if(posicao >=this.#qtd)
+            return this.addLast(novoDado);
+
+        const novoNo = new No(novoDado);
+        let aux = this.#head; // aux sai do inicio
+        let posAtual = 0;
+        while(posAtual < posicao-1){
+            aux = aux.proximo;
+            posAtual++;
+        }
+        novoNo.anterior = aux;
+        novoNo.proximo = aux.proximo;
+        aux.proximo = novoNo;
+        novoNo.proximo.anterior = novoNo;
+        this.#qtd++;
+        return true;
+    }
+
 //--------------------------------  
 
     removeFirst(){

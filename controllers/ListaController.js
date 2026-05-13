@@ -18,13 +18,11 @@ function leiaDadosTarefa() {
 }
 //--------------------------------------------------------------------------------------------
  function adicionarElementoInicio() {
-
-  const novaTarefa = leiaDadosTarefa();  
+    const novaTarefa = leiaDadosTarefa();  
     minhaLista.addFirst(novaTarefa);
     alert("Inserido no início!");
     atualizarLista();
     limpaInputs();
-   
  }
  //------------------------------------------------------------------------------------------------------
   function adicionarElementoFinal() {
@@ -36,7 +34,11 @@ function leiaDadosTarefa() {
   }
   //--------------------------------------------------------------------------------------------
   function adicionarIndice() {
-    //implemente
+    const novaTarefa = leiaDadosTarefa();
+    const indice = document.getElementById("txtIndice").value.trim();  
+    minhaLista.addAtIndex(novaTarefa, indice);
+    atualizarLista();
+    limpaInputs();
   }
 //--------------------------------------------------------------------------------------------
  // Função para remover o primeiro elemento da lista
