@@ -68,7 +68,7 @@ class LinkedList{
 
         const dadoRemovido = this.#tail.dado;
         this.#tail = this.#tail.anterior;
-        if(this.#head===null)
+        if(this.#tail===null)
             this.#head = null;
         else
             this.#tail.proximo = null;
